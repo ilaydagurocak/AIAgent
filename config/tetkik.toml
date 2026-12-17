@@ -1,0 +1,33 @@
+# Tetkik settings. Every key is optional; missing keys keep their defaults
+# (see tetkik/config.py). Thresholds are illustrative values for the
+# synthetic data, not legal limits; a bank uses its own scenario parameters.
+
+[rules]
+cash_threshold = 100000.0
+structuring_near_ratio = 0.85
+structuring_min_count = 4
+structuring_window_days = 10
+pass_through_min_inflow = 150000.0
+pass_through_out_ratio = 0.80
+pass_through_window_days = 3
+fan_in_min_distinct = 15
+fan_in_window_days = 7
+profile_multiple = 10.0
+profile_min_inflow = 250000.0
+profile_window_days = 30
+# Fictional codes. Replace with the jurisdictions on the current FATF lists.
+high_risk_countries = ["XR", "XS", "XT"]
+high_risk_min_amount = 50000.0
+watchlist_threshold = 0.85
+dormant_min_gap_days = 180
+dormant_min_inflow = 100000.0
+
+[policy]
+sanctions_block_score = 0.92
+sanctions_exact_score = 0.98
+
+[agent]
+max_tool_calls = 24
+max_repair_rounds = 2
+max_rows_per_call = 60
+temperature = 0.0

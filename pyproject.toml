@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tetkik"
+version = "0.1.0"
+description = "Auditable LLM agent that drafts AML alert investigations for a human analyst"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "İlayda Gürocak" }]
+dependencies = ["pydantic>=2.7", "openai>=1.40"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.40", "pandas>=2.0"]
+mcp = ["mcp>=2.0"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+tetkik = "tetkik.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tetkik*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

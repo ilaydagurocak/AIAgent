@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#c9d3df;stroke-width:2}
+      .key{fill:#eef3f9;stroke:#1f4e79;stroke-width:2.5}
+      .guard{fill:#fff7ec;stroke:#d98b2b;stroke-width:2.5}
+      .human{fill:#eefaf3;stroke:#2e8b57;stroke-width:2.5}
+      .t{font-size:25px;font-weight:700;fill:#1b2430}
+      .s{font-size:18px;fill:#4a5869}
+      .small{font-size:16px;fill:#4a5869}
+      .lbl{font-size:16px;fill:#5b6b7f;font-style:italic}
+      .ln{stroke:#5b6b7f;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f7f9fc"/>
+  <text x="60" y="70" font-size="36" font-weight="800" fill="#1b2430">Tetkik</text>
+  <text x="200" y="70" font-size="24" fill="#4a5869">auditable AML alert investigation agent: the agent drafts, a human decides</text>
+
+  <!-- row 1 -->
+  <rect class="box" x="60" y="130" width="280" height="190" rx="14"/>
+  <text class="t" x="85" y="175">Alert</text>
+  <text class="s" x="85" y="210">7 monitoring rules</text>
+  <text class="s" x="85" y="238">(structuring, pass-through,</text>
+  <text class="s" x="85" y="264">fan-in, profile, geography,</text>
+  <text class="s" x="85" y="290">watchlist, dormant)</text>
+
+  <rect class="key" x="420" y="130" width="360" height="190" rx="14"/>
+  <text class="t" x="445" y="175">Agent loop</text>
+  <text class="s" x="445" y="210">Planner: LLM (any OpenAI-</text>
+  <text class="s" x="445" y="238">compatible endpoint) or</text>
+  <text class="s" x="445" y="266">deterministic baselines</text>
+  <text class="s" x="445" y="296">Budget: 24 tool calls, 2 repairs</text>
+
+  <rect class="guard" x="860" y="130" width="340" height="190" rx="14"/>
+  <text class="t" x="885" y="175">Tools (7)</text>
+  <text class="s" x="885" y="210">Least privilege: own alert only</text>
+  <text class="s" x="885" y="238">People pseudonymized</text>
+  <text class="s" x="885" y="266">Provenance: every returned ID</text>
+  <text class="s" x="885" y="294">is recorded · also via MCP</text>
+
+  <rect class="box" x="1280" y="130" width="260" height="190" rx="14"/>
+  <text class="t" x="1305" y="175">Bank data</text>
+  <text class="s" x="1305" y="210">KYC profiles</text>
+  <text class="s" x="1305" y="238">Accounts, transactions</text>
+  <text class="s" x="1305" y="266">Sanctions / PEP list</text>
+  <text class="s" x="1305" y="294">(local screening)</text>
+
+  <path class="ln" d="M340 225 H410" marker-end="url(#a)"/>
+  <path class="ln" d="M780 205 H850" marker-end="url(#a)"/>
+  <path class="ln" d="M860 250 H790" marker-end="url(#a)"/>
+  <text class="lbl" x="792" y="192">call</text>
+  <text class="lbl" x="794" y="278">result</text>
+  <path class="ln" d="M1200 225 H1270" marker-end="url(#a)"/>
+
+  <!-- row 2 -->
+  <path class="ln" d="M600 320 V400" marker-end="url(#a)"/>
+  <text class="lbl" x="612" y="368">submit_report (JSON schema)</text>
+
+  <rect class="guard" x="420" y="410" width="360" height="200" rx="14"/>
+  <text class="t" x="445" y="455">Report validator</text>
+  <text class="s" x="445" y="490">Cited ID exists and was seen</text>
+  <text class="s" x="445" y="518">TL amounts match the evidence</text>
+  <text class="s" x="445" y="546">Close needs mitigating facts</text>
+  <text class="s" x="445" y="574">Escalate needs red flags</text>
+
+  <path class="ln" d="M420 470 C 340 470 340 260 410 260" marker-end="url(#a)"/>
+  <text class="lbl" x="348" y="380" text-anchor="end">issues → repair</text>
+
+  <rect class="guard" x="860" y="410" width="340" height="200" rx="14"/>
+  <text class="t" x="885" y="455">Policy gate</text>
+  <text class="s" x="885" y="490">Deterministic hard flags:</text>
+  <text class="s" x="885" y="518">sanctions match, high-risk</text>
+  <text class="s" x="885" y="546">country · invalid or low-</text>
+  <text class="s" x="885" y="574">confidence draft → priority</text>
+  <path class="ln" d="M780 510 H850" marker-end="url(#a)"/>
+
+  <rect class="human" x="1280" y="410" width="260" height="200" rx="14"/>
+  <text class="t" x="1305" y="455">Analyst</text>
+  <text class="s" x="1305" y="490">3 queues: fast close,</text>
+  <text class="s" x="1305" y="518">ŞİB review, priority</text>
+  <text class="s" x="1305" y="546">Final decision with a</text>
+  <text class="s" x="1305" y="574">written reason</text>
+  <path class="ln" d="M1200 510 H1270" marker-end="url(#a)"/>
+
+  <!-- audit -->
+  <rect class="key" x="60" y="690" width="1480" height="130" rx="14"/>
+  <text class="t" x="85" y="735">Hash-chained audit log</text>
+  <text class="s" x="85" y="772">run settings, data fingerprint and prompt hash · every model step and tool result · every submitted draft with its</text>
+  <text class="s" x="85" y="800">validation issues · policy route · unmask views · the analyst's decision. Editing or deleting any record breaks the chain.</text>
+  <path class="ln" d="M600 610 V680" marker-end="url(#a)" stroke-dasharray="6 6"/>
+  <path class="ln" d="M1030 610 V680" marker-end="url(#a)" stroke-dasharray="6 6"/>
+  <path class="ln" d="M1410 610 V680" marker-end="url(#a)" stroke-dasharray="6 6"/>
+  <path class="ln" d="M200 320 V680" marker-end="url(#a)" stroke-dasharray="6 6"/>
+</svg>

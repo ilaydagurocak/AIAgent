@@ -1,0 +1,8 @@
+# Starting point for IBM AMLworld data in US dollars. Tune on a sample first.
+[rules]
+cash_threshold = 10000.0
+pass_through_min_inflow = 20000.0
+fan_in_min_distinct = 10
+high_risk_countries = []
+dormant_min_gap_days = 7
+dormant_min_inflow = 10000.0
