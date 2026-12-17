@@ -122,7 +122,7 @@ with right:
     if not rep:
         st.error("Ajan rapor üretemedi; alarm analiste olduğu gibi düştü.")
     else:
-        c1, c2, c3 = st.columns(3)
+        c1, c2, c3 = st.columns([2, 1, 1])
         c1.metric("Öneri", REC_SHORT[rep["recommendation"]])
         c2.metric("Güven", CONF_TR[rep["confidence"]])
         c3.metric("Araç çağrısı", r["tool_calls"])
